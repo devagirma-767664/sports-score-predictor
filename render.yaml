@@ -10,7 +10,7 @@ services:
     runtime: node
     region: frankfurt
     plan: free
-    buildCommand: npm ci && npm run build -w @kickoff/shared && npm run build -w @kickoff/api
+    buildCommand: npm ci --include=dev && npm run build -w @kickoff/shared && npm run build -w @kickoff/api
     startCommand: node deploy/migrate.mjs && node apps/api/dist/server.js
     healthCheckPath: /api/v1/health
     envVars:
