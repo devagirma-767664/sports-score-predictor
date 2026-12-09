@@ -1,0 +1,43 @@
+services:
+  - type: keyvalue
+    name: score-predictor-cache-dawit
+    region: frankfurt
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: allkeys-lru
+  - type: web
+    name: score-predictor-api-dawit
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci && npm run build -w @kickoff/shared && npm run build -w @kickoff/api
+    startCommand: node deploy/migrate.mjs && node apps/api/dist/server.js
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: score-predictor-cache-dawit
+          property: connectionString
+      - key: CORS_ORIGIN
+        value: https://sports-score-predictor.vercel.app
+      - key: PUBLIC_ASSET_BASE_URL
+        value: https://score-predictor-api-dawit.onrender.com/assets
+      - key: ASSET_STORAGE_BACKEND
+        value: filesystem
+      - key: ASSET_STORAGE_DIRECTORY
+        value: /tmp/score-predictor-assets
+      - key: TRUST_PROXY_HOPS
+        value: 1
+      - key: RATE_LIMIT_KEY_SECRET
+        generateValue: true
+      - key: PHONE_HASH_SECRET
+        generateValue: true
+      - key: PHONE_ENCRYPTION_KEY
+        generateValue: true
+      - key: SPONSOR_EVENT_SECRET
+        generateValue: true

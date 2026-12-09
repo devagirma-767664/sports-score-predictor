@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+.runtime-postgres-verification-*/
+.runtime-postgres-dev/
+.runtime/
+storage/
+deploy/.keys/
+deploy/*.tgz
+docs/promotion-banners/
+

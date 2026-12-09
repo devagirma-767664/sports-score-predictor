@@ -1,0 +1,25 @@
+{
+  "name": "@kickoff/client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../node_modules/vite/bin/vite.js",
+    "build": "node ../../node_modules/typescript/bin/tsc -b && node ../../node_modules/vite/bin/vite.js build",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -b --pretty false",
+    "test": "node ../../node_modules/tsx/dist/cli.mjs --test src/lib/demo-mode.test.ts src/features/admin/winner-flow.test.ts src/features/admin/record-order.test.ts"
+  },
+  "dependencies": {
+    "@kickoff/shared": "file:../../packages/shared",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
+}
+

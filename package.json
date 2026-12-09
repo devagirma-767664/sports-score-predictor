@@ -1,0 +1,24 @@
+{
+  "name": "kickoff-predictor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A sponsor-supported football score-prediction platform.",
+  "packageManager": "npm@11.6.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-dev.ps1 -Mode start",
+    "dev:foreground": "concurrently -n api,client -c green,cyan \"npm run dev -w @kickoff/api\" \"npm run dev -w @kickoff/client\"",
+    "dev:status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-dev.ps1 -Mode status",
+    "dev:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-dev.ps1 -Mode stop",
+    "build": "npm run build -w @kickoff/shared && npm run build -w @kickoff/api && npm run build -w @kickoff/client",
+    "typecheck": "npm run build -w @kickoff/shared && npm run typecheck -w @kickoff/api && npm run typecheck -w @kickoff/client",
+    "test": "npm run test -w @kickoff/api && npm run test -w @kickoff/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
+

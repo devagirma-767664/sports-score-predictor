@@ -1,0 +1,352 @@
+import type { AppLocale, SponsorPlacementKey } from '@kickoff/shared';
+import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
+
+const english = {
+  'language.choose': 'Choose language',
+  'brand.home': 'all sport home',
+  'brand.radioLive': 'Radio live',
+  'page.freeToPlay': 'Free to play',
+  'page.onePhone': 'One prediction per phone',
+  'page.portfolioPreview': 'Portfolio demo · sample data · predictions are not saved',
+  'page.loadingTitle': 'Bringing the matchday in…',
+  'page.loadingMessage': 'Loading the latest prediction game.',
+  'page.emptyKicker': 'Next fixture coming soon',
+  'page.emptyTitle': 'The next score challenge is being prepared.',
+  'page.emptyMessage': 'Check our Facebook page for the next match announcement.',
+  'page.errorKicker': 'Connection interrupted',
+  'page.errorTitle': 'We could not load the match.',
+  'page.errorMessage': 'Check your connection and try once more.',
+  'page.retry': 'Try again',
+  'game.chooseMatch': 'Choose a prediction game',
+  'game.status.published': 'Open',
+  'game.status.locked': 'Closed',
+  'game.status.completed': 'Finished',
+  'game.weeklyChallenge': 'This week’s score challenge',
+  'game.versus': 'VS',
+  'game.deadlineAria': 'Prediction deadline countdown',
+  'game.predictionsCloseIn': 'Predictions close in',
+  'game.predictionsClosed': 'Predictions are closed',
+  'game.submitEarly': 'Submit before the clock runs out',
+  'time.days': 'days',
+  'time.hours': 'hrs',
+  'time.minutes': 'min',
+  'time.seconds': 'sec',
+  'prediction.freeEntry': 'Free entry · No account needed',
+  'prediction.title': 'What’s your score prediction?',
+  'prediction.intro': 'Choose the final score, then enter your name and phone number.',
+  'prediction.chooseScore': 'Choose the final score',
+  'prediction.increase': 'Increase {team} score',
+  'prediction.decrease': 'Decrease {team} score',
+  'prediction.name': 'Your name',
+  'prediction.namePlaceholder': 'Enter your full name',
+  'prediction.phone': 'Phone number',
+  'prediction.consent': 'I confirm this is my phone number and accept the competition rules.',
+  'prediction.consentPrefix': 'I confirm this is my phone number and accept the',
+  'prediction.rulesLink': 'competition rules',
+  'prediction.consentAnd': 'and',
+  'prediction.privacyLink': 'privacy notice',
+  'prediction.submit': 'Submit my prediction',
+  'prediction.submitting': 'Submitting…',
+  'prediction.privacy': 'Your phone stays private. It is used to enforce one entry and contact a winner.',
+  'prediction.privacyLearn': 'See how your data is used.',
+  'prediction.closedMessage': 'This prediction game is no longer accepting entries.',
+  'prediction.received': 'Prediction received',
+  'prediction.successTitle': 'Good luck, {name}!',
+  'prediction.successMessage': 'Your prediction is safely recorded. Watch the game for the result.',
+  'prediction.keepPhone': 'If you win, our team will call the number you entered.',
+  'prediction.onePhoneNotice': 'This phone number has now used its one entry for this match.',
+  'prediction.selectionNotice': 'If several predictions are exact, the earliest valid submission is selected.',
+  'prediction.anotherPhone': 'Close this message so another participant can enter with a different phone number.',
+  'prediction.closeSuccess': 'Close and enter another prediction',
+  'prediction.error.phone': 'Enter a valid Ethiopian phone number.',
+  'prediction.error.input': 'Check your name, phone number and score, then try again.',
+  'prediction.error.duplicate': 'This phone number already submitted a prediction for this game.',
+  'prediction.error.closed': 'Predictions have closed for this game.',
+  'prediction.error.retry': 'Your earlier submission is still processing. Please try again shortly.',
+  'prediction.error.consent': 'The rules or privacy notice changed. Review them and submit again.',
+  'prediction.error.rateLimited': 'Too many attempts were received. Wait a little and try again.',
+  'prediction.error.protectionUnavailable': 'Prediction protection is temporarily unavailable. Please try again shortly.',
+  'prediction.error.generic': 'We could not submit your prediction. Please try again.',
+  'rules.kicker': 'Simple and fair',
+  'rules.title': 'How it works',
+  'rules.stepOneTitle': 'Predict the score',
+  'rules.stepOneText': 'Enter one final-score prediction before the deadline.',
+  'rules.stepTwoTitle': 'Watch the game',
+  'rules.stepTwoText': 'Watch the game and wait for the verified result.',
+  'rules.stepThreeTitle': 'Answer the winner call',
+  'rules.stepThreeText': 'An exact-score winner is selected and called directly by the team.',
+  'sponsor.titlePartner': 'Title partner',
+  'sponsor.featuredPartner': 'Gold sponsor — upper board',
+  'sponsor.prizePartner': 'Gold sponsor — lower board',
+  'sponsor.broughtToYouBy': 'Brought to you by:',
+  'sponsor.bottomPartners': 'Prize and supporting partners',
+  'footer.byRadio': 'Made for the radio football community',
+  'footer.sponsorWithUs': 'Sponsor with us',
+  'footer.rules': 'Competition rules',
+  'footer.privacy': 'Privacy notice',
+  'footer.disclaimer': 'Free prediction game. No purchase or payment required.',
+  'foundation.title': 'The platform foundation is ready.',
+  'foundation.intro': 'The next feature is the public match list and score-prediction flow. Sponsor placements will be served as named, measurable slots—not hard-coded banners.',
+  'foundation.fixtures': 'Fixtures and match deadlines',
+  'foundation.predictions': 'Prediction and scoring rules',
+  'foundation.sponsors': 'Sponsor-slot inventory',
+  'foundation.admin': 'Admin and prize operations',
+  'foundation.emptySponsorPreview': 'Empty sponsor position preview',
+  'sponsor.aria': 'Sponsors',
+  'sponsor.availableAria': 'Available sponsor position',
+  'sponsor.sponsored': 'Sponsored',
+  'sponsor.sponsorThisSpot': 'Sponsor this spot',
+  'sponsor.advertiseHere': 'Advertise here',
+  'sponsor.reachFans': 'Put your business in front of local football fans.',
+  'sponsor.viewPackages': 'View sponsor packages',
+  'sponsor.advertiseIn': 'Advertise in the {placement} position',
+  'contact.back': 'Back to all sport',
+  'contact.eyebrow': 'Promotion partnership',
+  'contact.title': 'Advertise with all sport.',
+  'contact.sourceDescription': 'You selected the {placement} spot. Call or message us on Telegram to reserve it.',
+  'contact.defaultDescription': 'Choose a spot. Send us your business name and logo. We will handle the rest.',
+  'contact.actionsAria': 'Contact promotion team',
+  'contact.call': 'Call {phone}',
+  'contact.telegram': 'Message on Telegram',
+  'contact.callAction': 'Call us',
+  'contact.telegramAction': 'Telegram',
+  'contact.email': 'Send an email',
+  'contact.emailSubject': 'all sport sponsor inquiry',
+  'contact.emailSubjectPlacement': 'Sponsor inquiry: {placement}',
+  'contact.configureTitle': 'Contact details are configured by the administrator.',
+  'contact.configureDescription': 'The live page will show the radio programme’s phone, Telegram or email here.',
+  'contact.packagesAria': 'Available sponsor packages',
+  'contact.packagesEyebrow': 'Simple sponsor packages',
+  'contact.packagesTitle': '4 advertising packages',
+  'contact.packagesIntro': 'One Title package, two Gold horizontal packages and one Silver vertical package.',
+  'contact.trailTitle': 'Included for every sponsor',
+  'contact.trailDescription': 'Every active sponsor also appears in the moving trail, ordered Title, Gold, then Silver. The trail is not a separate package.',
+  'contact.spotNumber': 'Spot {number}',
+  'contact.selectedSpot': 'Your selected spot',
+  'contact.closingTitle': 'Ready to advertise?',
+  'contact.closingText': 'Call or message us on Telegram. We will help you choose the right spot.',
+  'package.titleName': 'Main match partner',
+  'package.titleDescription': 'Your logo appears at the top of the page and inside the main match card.',
+  'package.goldFeaturedName': 'Upper full-width ad',
+  'package.goldFeaturedDescription': 'A large ad above the “How it works” section.',
+  'package.goldBottomName': 'Lower full-width ad',
+  'package.goldBottomDescription': 'A large ad below the “How it works” section.',
+  'package.silverVerticalName': 'Vertical ad',
+  'package.silverVerticalDescription': 'A slim ad beside the score prediction form.',
+  'placement.home_hero': 'matchday hero',
+  'placement.partner_rail': 'vertical partner strip',
+  'placement.how_it_works_rail': 'vertical how-it-works strip',
+  'placement.partner_strip': 'all-sponsor moving trail',
+  'placement.match_native_card': 'featured sponsor board',
+  'placement.prize_sponsor': 'prize sponsor',
+  'placement.footer_logo_strip': 'footer partner board',
+  'placement.game_promo_brand': 'game promotion banner',
+  'placement.winner_announcement_brand': 'winner announcement banner',
+} as const;
+
+export type TranslationKey = keyof typeof english;
+
+const amharic: Record<TranslationKey, string> = {
+  'language.choose': 'ቋንቋ ይምረጡ',
+  'brand.home': 'የall sport መነሻ ገጽ',
+  'brand.radioLive': 'ሬዲዮ ቀጥታ',
+  'page.freeToPlay': 'ተሳትፎው ነፃ ነው',
+  'page.onePhone': 'በአንድ ስልክ አንድ ግምት',
+  'page.portfolioPreview': 'የሥራ ማሳያ · ምሳሌ መረጃ · ግምቶች አይቀመጡም',
+  'page.loadingTitle': 'የጨዋታውን መረጃ እያዘጋጀን ነው…',
+  'page.loadingMessage': 'የቅርብ ጊዜው የውጤት ግምት እየተጫነ ነው።',
+  'page.emptyKicker': 'ቀጣዩ ጨዋታ በቅርቡ',
+  'page.emptyTitle': 'ቀጣዩን የውጤት ግምት እያዘጋጀን ነው።',
+  'page.emptyMessage': 'የቀጣዩን ጨዋታ ማስታወቂያ በፌስቡክ ገጻችን ይመልከቱ።',
+  'page.errorKicker': 'ግንኙነቱ ተቋርጧል',
+  'page.errorTitle': 'የጨዋታውን መረጃ ማሳየት አልቻልንም።',
+  'page.errorMessage': 'የኢንተርኔት ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።',
+  'page.retry': 'እንደገና ይሞክሩ',
+  'game.chooseMatch': 'የግምት ጨዋታ ይምረጡ',
+  'game.status.published': 'ክፍት',
+  'game.status.locked': 'ተዘግቷል',
+  'game.status.completed': 'ተጠናቋል',
+  'game.weeklyChallenge': 'የዚህ ሳምንት የውጤት ግምት',
+  'game.versus': 'ከ',
+  'game.deadlineAria': 'የግምት መዝጊያ ቀሪ ጊዜ',
+  'game.predictionsCloseIn': 'ግምት ለመስጠት የቀረው',
+  'game.predictionsClosed': 'ግምት መቀበል ተዘግቷል',
+  'game.submitEarly': 'ጊዜው ከማለቁ በፊት ግምትዎን ያስገቡ',
+  'time.days': 'ቀን',
+  'time.hours': 'ሰዓት',
+  'time.minutes': 'ደቂቃ',
+  'time.seconds': 'ሰከንድ',
+  'prediction.freeEntry': 'ተሳትፎው ነፃ ነው · መለያ መክፈት አያስፈልግም',
+  'prediction.title': 'የውጤት ግምትዎ ስንት ነው?',
+  'prediction.intro': 'የመጨረሻ ውጤቱን ይምረጡ፤ ከዚያም ስምዎንና ስልክ ቁጥርዎን ያስገቡ።',
+  'prediction.chooseScore': 'የመጨረሻ ውጤቱን ይምረጡ',
+  'prediction.increase': 'የ{team}ን ጎል ይጨምሩ',
+  'prediction.decrease': 'የ{team}ን ጎል ይቀንሱ',
+  'prediction.name': 'ስምዎ',
+  'prediction.namePlaceholder': 'ሙሉ ስምዎን ያስገቡ',
+  'prediction.phone': 'ስልክ ቁጥር',
+  'prediction.consent': 'ይህ የእኔ ስልክ ቁጥር መሆኑን አረጋግጣለሁ፤ የውድድሩንም ደንብ ተቀብያለሁ።',
+  'prediction.consentPrefix': 'ይህ የእኔ ስልክ ቁጥር መሆኑን አረጋግጣለሁ፤',
+  'prediction.rulesLink': 'የውድድሩን ደንብ',
+  'prediction.consentAnd': 'እና',
+  'prediction.privacyLink': 'የግል መረጃ አጠባበቅ ማስታወቂያውን',
+  'prediction.submit': 'ግምቴን ላክ',
+  'prediction.submitting': 'ግምቱ እየተላከ ነው…',
+  'prediction.privacy': 'ስልክ ቁጥርዎ በሚስጥር ይያዛል፤ አንድ ተሳትፎ ብቻ መኖሩን ለማረጋገጥና አሸናፊን ለማግኘት ይጠቅማል።',
+  'prediction.privacyLearn': 'መረጃዎ እንዴት እንደሚጠቀም ይመልከቱ።',
+  'prediction.closedMessage': 'ለዚህ ጨዋታ ግምት መቀበል ተዘግቷል።',
+  'prediction.received': 'ግምትዎ ደርሷል',
+  'prediction.successTitle': 'መልካም ዕድል፣ {name}!',
+  'prediction.successMessage': 'ግምትዎ ተመዝግቧል። ውጤቱን ለማወቅ ጨዋታውን ይመልከቱ።',
+  'prediction.keepPhone': 'ካሸነፉ ቡድናችን ባስገቡት ስልክ ቁጥር ይደውልልዎታል።',
+  'prediction.onePhoneNotice': 'ይህ ስልክ ቁጥር ለዚህ ጨዋታ ያለውን አንድ የመሳተፍ ዕድል ተጠቅሟል።',
+  'prediction.selectionNotice': 'ትክክለኛ ግምት የሰጡ ከአንድ በላይ ከሆኑ፣ ቀድሞ የተላከው ትክክለኛ ግምት ይመረጣል።',
+  'prediction.anotherPhone': 'መልዕክቱን ከዘጉ በኋላ ሌላ ተሳታፊ በተለየ ስልክ ቁጥር ግምቱን ማስገባት ይችላል።',
+  'prediction.closeSuccess': 'ዝጋና ሌላ ግምት አስገባ',
+  'prediction.error.phone': 'ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ።',
+  'prediction.error.input': 'ስም፣ ስልክ ቁጥርና ውጤቱን አረጋግጠው እንደገና ይሞክሩ።',
+  'prediction.error.duplicate': 'ይህ ስልክ ቁጥር ለዚህ ጨዋታ ከዚህ በፊት ግምት ሰጥቷል።',
+  'prediction.error.closed': 'ለዚህ ጨዋታ ግምት መቀበል ተዘግቷል።',
+  'prediction.error.retry': 'የቀድሞው ጥያቄዎ እየተጠናቀቀ ነው። ትንሽ ቆይተው ይሞክሩ።',
+  'prediction.error.consent': 'የውድድሩ ደንብ ወይም የግል መረጃ ማስታወቂያው ተቀይሯል። አንብበው እንደገና ይላኩ።',
+  'prediction.error.rateLimited': 'ብዙ ሙከራዎች ተደርገዋል። ትንሽ ቆይተው እንደገና ይሞክሩ።',
+  'prediction.error.protectionUnavailable': 'የግምት መከላከያው ለጊዜው አይሰራም። ትንሽ ቆይተው ይሞክሩ።',
+  'prediction.error.generic': 'ግምትዎን መላክ አልቻልንም። እንደገና ይሞክሩ።',
+  'rules.kicker': 'ቀላልና ፍትሐዊ',
+  'rules.title': 'እንዴት ይሠራል?',
+  'rules.stepOneTitle': 'ውጤቱን ይገምቱ',
+  'rules.stepOneText': 'ከመዝጊያው ሰዓት በፊት አንድ የመጨረሻ ውጤት ግምት ያስገቡ።',
+  'rules.stepTwoTitle': 'ጨዋታውን ይመልከቱ',
+  'rules.stepTwoText': 'ጨዋታውን ይመልከቱ፤ የተረጋገጠውን ውጤት ይጠብቁ።',
+  'rules.stepThreeTitle': 'የአሸናፊነት ስልኩን ይመልሱ',
+  'rules.stepThreeText': 'ውጤቱን በትክክል ከገመቱት መካከል አሸናፊ ተመርጦ በቀጥታ ይደወልለታል።',
+  'sponsor.titlePartner': 'ዋና ስፖንሰር',
+  'sponsor.featuredPartner': 'Gold ስፖንሰር — የላይኛው ሰሌዳ',
+  'sponsor.prizePartner': 'Gold ስፖንሰር — የታችኛው ሰሌዳ',
+  'sponsor.broughtToYouBy': 'ይህን የውጤት ግምት ያቀረበው፦',
+  'sponsor.bottomPartners': 'የሽልማትና ድጋፍ ሰጪ አጋሮች',
+  'footer.byRadio': 'ለሬዲዮው የእግር ኳስ ማህበረሰብ',
+  'footer.sponsorWithUs': 'ስፖንሰር ይሁኑ',
+  'footer.rules': 'የውድድር ደንቦች',
+  'footer.privacy': 'የግል መረጃ አጠባበቅ',
+  'footer.disclaimer': 'ተሳትፎው ነፃ ነው። ግዢ ወይም ክፍያ አያስፈልግም።',
+  'foundation.title': 'የመድረኩ መሠረት ተዘጋጅቷል።',
+  'foundation.intro': 'ቀጣዩ ሥራ የጨዋታ ዝርዝርና የውጤት ግምት ሂደትን ማዘጋጀት ነው። የስፖንሰር ማስታወቂያዎች በተወሰኑና ሊለኩ በሚችሉ ቦታዎች ይቀርባሉ።',
+  'foundation.fixtures': 'ጨዋታዎችና የግምት መዝጊያ ሰዓት',
+  'foundation.predictions': 'የግምትና የነጥብ አሰጣጥ ደንቦች',
+  'foundation.sponsors': 'የስፖንሰር ማስታወቂያ ቦታዎች',
+  'foundation.admin': 'የአስተዳዳሪና የሽልማት ሥራዎች',
+  'foundation.emptySponsorPreview': 'ክፍት የስፖንሰር ቦታ ማሳያ',
+  'sponsor.aria': 'ስፖንሰሮች',
+  'sponsor.availableAria': 'ክፍት የስፖንሰር ቦታ',
+  'sponsor.sponsored': 'ስፖንሰር',
+  'sponsor.sponsorThisSpot': 'ይህ የማስታወቂያ ቦታ ክፍት ነው',
+  'sponsor.advertiseHere': 'እዚህ ያስተዋውቁ',
+  'sponsor.reachFans': 'ንግድዎን ለአካባቢው የእግር ኳስ ደጋፊዎች ያስተዋውቁ።',
+  'sponsor.viewPackages': 'የስፖንሰር ፓኬጆችን ይመልከቱ',
+  'sponsor.advertiseIn': 'በ{placement} ቦታ ላይ ያስተዋውቁ',
+  'contact.back': 'ወደ all sport ይመለሱ',
+  'contact.eyebrow': 'የማስታወቂያ ትብብር',
+  'contact.title': 'በall sport ላይ ያስተዋውቁ።',
+  'contact.sourceDescription': 'የ{placement} ቦታን መርጠዋል። ቦታውን ለማስያዝ ይደውሉልን ወይም በቴሌግራም ይጻፉልን።',
+  'contact.defaultDescription': 'ቦታዎን ይምረጡ። የድርጅትዎን ስምና አርማ ይላኩልን። ቀሪውን እኛ እናዘጋጃለን።',
+  'contact.actionsAria': 'የማስታወቂያ ቡድኑን ያግኙ',
+  'contact.call': '{phone} ላይ ይደውሉ',
+  'contact.telegram': 'በቴሌግራም ይጻፉልን',
+  'contact.callAction': 'ይደውሉልን',
+  'contact.telegramAction': 'ቴሌግራም',
+  'contact.email': 'ኢሜይል ይላኩ',
+  'contact.emailSubject': 'የall sport ስፖንሰር ጥያቄ',
+  'contact.emailSubjectPlacement': 'የስፖንሰር ጥያቄ፦ {placement}',
+  'contact.configureTitle': 'የመገናኛ መረጃውን አስተዳዳሪው ያስገባል።',
+  'contact.configureDescription': 'የቀጥታ ገጹ የሬዲዮ ፕሮግራሙን ስልክ፣ ቴሌግራም ወይም ኢሜይል እዚህ ያሳያል።',
+  'contact.packagesAria': 'የሚገኙ የስፖንሰር ፓኬጆች',
+  'contact.packagesEyebrow': 'ቀላል የስፖንሰር ፓኬጆች',
+  'contact.packagesTitle': '4 የማስታወቂያ ፓኬጆች',
+  'contact.packagesIntro': '1 Title፣ 2 Gold አግድም እና 1 Silver ቀጥ ያለ ፓኬጅ አሉ።',
+  'contact.trailTitle': 'ለሁሉም ስፖንሰሮች የተካተተ',
+  'contact.trailDescription': 'ሁሉም ንቁ ስፖንሰሮች በተንቀሳቃሹ መስመር ላይ በTitle፣ Gold እና Silver ቅደም ተከተል ይታያሉ። ይህ የተለየ ፓኬጅ አይደለም።',
+  'contact.spotNumber': 'ቦታ {number}',
+  'contact.selectedSpot': 'የመረጡት ቦታ',
+  'contact.closingTitle': 'ለማስተዋወቅ ዝግጁ ነዎት?',
+  'contact.closingText': 'ይደውሉልን ወይም በቴሌግራም ይጻፉልን። ተስማሚውን ቦታ እንዲመርጡ እንረዳዎታለን።',
+  'package.titleName': 'የጨዋታው ዋና አጋር',
+  'package.titleDescription': 'አርማዎ በገጹ አናትና በዋናው የጨዋታ ካርድ ውስጥ ይታያል።',
+  'package.goldFeaturedName': 'ሙሉ ስፋት የላይኛው ማስታወቂያ',
+  'package.goldFeaturedDescription': 'ከ“እንዴት ይሠራል?” ክፍል በላይ የሚታይ ትልቅ ማስታወቂያ።',
+  'package.goldBottomName': 'ሙሉ ስፋት የታችኛው ማስታወቂያ',
+  'package.goldBottomDescription': 'ከ“እንዴት ይሠራል?” ክፍል በታች የሚታይ ትልቅ ማስታወቂያ።',
+  'package.silverVerticalName': 'ቀጥ ያለ ማስታወቂያ',
+  'package.silverVerticalDescription': 'ከውጤት ግምት መሙያው ጎን የሚታይ ቀጭን ማስታወቂያ።',
+  'placement.home_hero': 'ዋና የጨዋታ ማስታወቂያ',
+  'placement.partner_rail': 'ቀጥ ያለ የአጋር ማስታወቂያ',
+  'placement.how_it_works_rail': 'ከአሰራሩ መግለጫ ጎን ያለ ቀጥ ያለ ማስታወቂያ',
+  'placement.partner_strip': 'የሁሉም ስፖንሰሮች ተንቀሳቃሽ መስመር',
+  'placement.match_native_card': 'ዋና የስፖንሰር ሰሌዳ',
+  'placement.prize_sponsor': 'የሽልማት ስፖንሰር',
+  'placement.footer_logo_strip': 'የገጽ ግርጌ የአጋር ሰሌዳ',
+  'placement.game_promo_brand': 'የጨዋታ ማስታወቂያ ባነር',
+  'placement.winner_announcement_brand': 'የአሸናፊ ማስታወቂያ ባነር',
+};
+
+const translations: Record<AppLocale, Record<TranslationKey, string>> = { am: amharic, en: english };
+
+type TranslationParameters = Readonly<Record<string, string | number>>;
+
+function translate(locale: AppLocale, key: TranslationKey, parameters?: TranslationParameters): string {
+  const template = translations[locale][key];
+
+  return template.replace(/\{(\w+)\}/g, (placeholder, parameter: string) =>
+    parameters?.[parameter] === undefined ? placeholder : String(parameters[parameter]),
+  );
+}
+
+interface LanguageContextValue {
+  locale: AppLocale;
+  setLocale: (locale: AppLocale) => void;
+  t: (key: TranslationKey, parameters?: TranslationParameters) => string;
+}
+
+const LanguageContext = createContext<LanguageContextValue | null>(null);
+
+function initialLocale(): AppLocale {
+  const savedLocale = window.localStorage.getItem('kickoff-locale');
+  return savedLocale === 'en' || savedLocale === 'am' ? savedLocale : 'am';
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocale] = useState<AppLocale>(initialLocale);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    window.localStorage.setItem('kickoff-locale', locale);
+  }, [locale]);
+
+  const value = useMemo<LanguageContextValue>(
+    () => ({ locale, setLocale, t: (key, parameters) => translate(locale, key, parameters) }),
+    [locale],
+  );
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+}
+
+export function useI18n(): LanguageContextValue {
+  const context = useContext(LanguageContext);
+  if (!context) throw new Error('useI18n must be used inside LanguageProvider.');
+  return context;
+}
+
+export function placementTranslationKey(placement: SponsorPlacementKey): TranslationKey {
+  return `placement.${placement}` as TranslationKey;
+}
+
+export function LanguageSwitcher() {
+  const { locale, setLocale, t } = useI18n();
+
+  return (
+    <div className="language-switcher" aria-label={t('language.choose')}>
+      <button type="button" aria-pressed={locale === 'am'} onClick={() => setLocale('am')}>አማርኛ</button>
+      <button type="button" aria-pressed={locale === 'en'} onClick={() => setLocale('en')}>English</button>
+    </div>
+  );
+}

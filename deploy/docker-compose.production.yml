@@ -1,0 +1,60 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    mem_limit: 96m
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: runtime
+    env_file: ../.env.production
+    command: ["node", "apps/api/dist/server.js"]
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    expose:
+      - "4000"
+    volumes:
+      - ../certs/alet-postgres-ca.pem:/run/secrets/alet-postgres-ca.pem:ro
+    mem_limit: 300m
+
+  worker:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: runtime
+    env_file: ../.env.production
+    command: ["node", "apps/api/dist/workers/core-worker.js"]
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../certs/alet-postgres-ca.pem:/run/secrets/alet-postgres-ca.pem:ro
+    mem_limit: 300m
+
+  web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8080:80"
+    mem_limit: 96m
+
+volumes:
+  redis-data:

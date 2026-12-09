@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "apps/client/dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://score-predictor-api-dawit.onrender.com/api/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

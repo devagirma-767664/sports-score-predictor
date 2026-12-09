@@ -1,0 +1,43 @@
+{
+  "name": "@kickoff/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../node_modules/tsx/dist/cli.mjs watch src/server.ts",
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "worker:banner": "node ../../node_modules/tsx/dist/cli.mjs src/workers/banner-worker.ts",
+    "worker:telegram": "node ../../node_modules/tsx/dist/cli.mjs src/workers/telegram-worker.ts",
+    "worker:sponsor-logos": "node ../../node_modules/tsx/dist/cli.mjs src/workers/sponsor-logo-worker.ts",
+    "worker:fixtures": "node ../../node_modules/tsx/dist/cli.mjs src/workers/fixture-sync-worker.ts",
+    "worker:matches": "node ../../node_modules/tsx/dist/cli.mjs src/workers/match-automation-worker.ts",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "test:automation": "node ../../node_modules/tsx/dist/cli.mjs --test src/modules/automation/match-automation.service.test.ts src/modules/matches/football-data.client.test.ts",
+    "test": "node ../../node_modules/tsx/dist/cli.mjs --test src/modules/auth/admin-bootstrap.test.ts src/modules/auth/password.test.ts src/modules/auth/auth.service.test.ts src/modules/auth/auth.middleware.test.ts src/modules/auth/auth.routes.test.ts src/modules/banners/banner-spec.test.ts src/modules/banners/banner-renderer.test.ts src/modules/banners/banner.worker.test.ts src/modules/games/game-lifecycle.test.ts src/modules/games/admin-game.repository.test.ts src/modules/games/admin-game.service.test.ts src/modules/games/admin-game.routes.test.ts src/modules/games/public-game-repository.test.ts src/modules/games/public-game.routes.test.ts src/modules/matches/admin-fixture.repository.test.ts src/modules/matches/admin-fixture.service.test.ts src/modules/matches/admin-fixture.routes.test.ts src/modules/notifications/telegram-client.test.ts src/modules/notifications/notification-outbox.repository.test.ts src/modules/notifications/notification-outbox.worker.test.ts src/modules/notifications/telegram-settings.service.test.ts src/modules/operations/operations.repository.test.ts src/modules/participants/phone-identity.test.ts src/modules/predictions/guest-prediction.repository.test.ts src/modules/predictions/guest-prediction.service.test.ts src/modules/predictions/guest-prediction.routes.test.ts src/modules/predictions/scoring.test.ts src/modules/prizes/prize.repository.test.ts src/modules/prizes/prize.service.test.ts src/modules/prizes/prize.routes.test.ts src/modules/rate-limits/rate-limit.service.test.ts src/modules/records/game-record.repository.test.ts src/modules/results/leaderboard-periods.test.ts src/modules/results/result.repository.test.ts src/modules/results/result.service.test.ts src/modules/results/result.routes.test.ts src/modules/sponsors/admin-sponsor-input.test.ts src/modules/sponsors/campaign-selection.test.ts src/modules/sponsors/placement-inventory.test.ts src/modules/sponsors/public-sponsor-placement.repository.test.ts src/modules/sponsors/public-sponsor-placement.service.test.ts src/modules/sponsors/public-sponsor-placement.routes.test.ts src/modules/sponsors/sponsor-event-token.test.ts src/modules/sponsors/sponsor-event.service.test.ts src/modules/sponsors/sponsor-event.routes.test.ts src/modules/sponsors/sponsor-report.repository.test.ts src/modules/sponsors/sponsor-report.service.test.ts src/modules/sponsors/sponsor-report.routes.test.ts src/modules/sponsors/sponsor-logo-processing.repository.test.ts src/modules/sponsors/sponsor-logo-image-processor.test.ts src/modules/sponsors/sponsor-creative-image-processor.test.ts src/modules/sponsors/sponsor-logo-processing.worker.test.ts src/modules/sponsors/sponsor-admin.repository.test.ts src/modules/sponsors/sponsor-admin.service.test.ts src/modules/sponsors/sponsor-admin.routes.test.ts src/modules/sponsors/sponsorship-levels.test.ts",
+    "test:integration": "node ../../node_modules/tsx/dist/cli.mjs --test --test-concurrency=1 src/integration/platform-core.integration.test.ts src/integration/backend-workflow.integration.test.ts",
+    "db:migrate": "node ../../node_modules/tsx/dist/cli.mjs scripts/migrate.ts",
+    "admin:bootstrap": "node ../../node_modules/tsx/dist/cli.mjs scripts/bootstrap-admin.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1153.0",
+    "@fontsource/noto-sans-ethiopic": "5.3.0",
+    "@kickoff/shared": "file:../../packages/shared",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.0.1",
+    "libphonenumber-js": "^1.13.15",
+    "pg": "^8.23.1",
+    "redis": "^6.3.0",
+    "sharp": "0.35.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
